@@ -1,9 +1,11 @@
-./agents/
-./chess-arena/
-./data/
-./llama.cpp/
-./ollama/
-./projects/
-./projectss/
-./scripts/
+.env*
+
+/agents/
+/chess-arena/
+/data/
+/llama.cpp/
+/ollama/
+/projects/
+/projectss/
+/scripts/
 

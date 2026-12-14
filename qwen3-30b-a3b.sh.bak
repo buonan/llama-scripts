@@ -1,0 +1,23 @@
+#!/bin/bash
+set -x
+
+MODEL=${MODEL:-"Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf"}
+NGL=${NGL:-16}
+
+./llama.cpp/build/bin/llama-server  \
+     -m "./models/$MODEL" \
+     -c 22480 \
+     -np 1 \
+     --host 0.0.0.0 \
+     --port 8080 \
+     -ngl $NGL \
+     --load-mode none \
+     --flash-attn on \
+     --reasoning-budget 0 \
+     --jinja \
+     -b 512 \
+     -ub 256 \
+     -ctk q4_0 \
+     -ctv q4_0 \
+     -t 12
+

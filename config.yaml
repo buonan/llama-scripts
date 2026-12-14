@@ -1,0 +1,43 @@
+
+name: Vibe Coding Local
+version: 1.0.0
+schema: v1
+
+experimental:
+  tools:
+    enabled: true
+    policy: allow
+
+models:
+  - name: Local llama.cpp (chat/agent)
+    provider: openai
+    model: ./models/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf
+    apiBase: http://192.168.50.127:8080/v1
+    apiKey: NO_API_KEY_NEEDED
+    capabilities:
+      - tool_use
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      temperature: 0.2
+      contextLength: 28000
+      maxTokens: 4096
+    requestOptions:
+      timeout: 300000
+
+  - name: Local Autocomplete
+    provider: openai
+    model: ./models/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf
+    apiBase: http://192.168.50.127:8080/v1
+    apiKey: NO_API_KEY_NEEDED
+    roles:
+      - autocomplete
+
+context:
+  - provider: codebase
+  - provider: code
+  - provider: file
+  - provider: folder
+  - provider: terminal
