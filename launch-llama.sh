@@ -20,7 +20,7 @@ set -euo pipefail
 # ------------------------------------------------------------------
 
 AI_ROOT="${AI_ROOT:-$HOME/workspace/ai}"
-LLAMA_ROOT="${LLAMA_ROOT:~$AI_ROOT/llama}"
+LLAMA_ROOT="${LLAMA_ROOT:-$AI_ROOT/llama}"
 MODELS_DIR="${MODELS_DIR:-$AI_ROOT/models}"
 PROFILES_DIR="${PROFILES_DIR:-$LLAMA_ROOT/profiles}"
 LLAMA_BIN_DIR="${LLAMA_BIN_DIR:-$LLAMA_ROOT/llama.cpp/build/bin}"
