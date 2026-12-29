@@ -20,9 +20,10 @@ set -euo pipefail
 # ------------------------------------------------------------------
 
 AI_ROOT="${AI_ROOT:-$HOME/workspace/ai}"
+LLAMA_ROOT="${LLAMA_ROOT:~$AI_ROOT/llama}"
 MODELS_DIR="${MODELS_DIR:-$AI_ROOT/models}"
-PROFILES_DIR="${PROFILES_DIR:-$AI_ROOT/profiles}"
-LLAMA_BIN_DIR="${LLAMA_BIN_DIR:-$AI_ROOT/llama/llama.cpp/build/bin}"
+PROFILES_DIR="${PROFILES_DIR:-$LLAMA_ROOT/profiles}"
+LLAMA_BIN_DIR="${LLAMA_BIN_DIR:-$LLAMA_ROOT/llama.cpp/build/bin}"
 
 PROFILE_LOADED=false
 PROFILE_PATH=""
@@ -279,8 +280,8 @@ if [[ "$PROFILE_LOADED" == false ]]; then
 
             ;;
 
-        *qwen4-35b-a3b*)
-            echo "Detected Qwen4-35B-A3B (MoE + N-gram)"
+        *qwen4-35b-a3b*|*qwen3.6-35b-a3b*)
+            echo "Detected Qwen4-35B-A3B|qwen3.6-35b-a3b (MoE + N-gram)"
 
             [[ "$NGL_VAL" == "12" ]] && NGL_VAL=99
 

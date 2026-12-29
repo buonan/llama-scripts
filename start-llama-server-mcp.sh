@@ -3,11 +3,13 @@ set -x
 
 mkdir -p /tmp/llama-slot-save 
 
+MODEL="${1:-gpt-oss-20b-MXFP4.gguf}"
+
 # 
 # Best Performance
 #
 ./llama.cpp/build/bin/llama-server \
-  -m ~/workspace/ai/models/gpt-oss-20b-MXFP4.gguf \
+  -m ~/workspace/ai/models/$MODEL \
   -c 64385 \
   -np 1 \
   --fit on \
