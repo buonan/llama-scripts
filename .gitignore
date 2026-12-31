@@ -1,5 +1,6 @@
 .env*
 
+/mlperf_client/
 /agents/
 /chess-arena/
 /data/
